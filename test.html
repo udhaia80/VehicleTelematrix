@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Test</title>
+</head>
+<body>
+    <h1>Testing Connection</h1>
+    <div id="status">Checking...</div>
+    <div id="data"></div>
+    
+    <script>
+        async function test() {
+            const statusEl = document.getElementById('status');
+            const dataEl = document.getElementById('data');
+            
+            try {
+                statusEl.textContent = 'Attempting to fetch from http://127.0.0.1:5000/api/telemetry...';
+                
+                const response = await fetch('http://127.0.0.1:5000/api/telemetry');
+                
+                statusEl.textContent = 'Response Status: ' + response.status;
+                
+                const data = await response.json();
+                dataEl.textContent = 'Data: ' + JSON.stringify(data, null, 2);
+                
+                console.log('Success!', data);
+            } catch (error) {
+                statusEl.textContent = 'ERROR: ' + error.message;
+                dataEl.textContent = 'Full error: ' + error;
+                console.error('Error:', error);
+            }
+        }
+        
+        test();
+        setInterval(test, 2000);
+    </script>
+</body>
+</html>
